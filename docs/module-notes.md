@@ -67,7 +67,7 @@ One section per PR. Fill in after each PR is done.
 
 ## PR 7: test/selenium-e2e
 
-- **PR / branch:** PR 7, `test/selenium-e2e` (browser tests for FR4, FR6, FR12; CI from CLAUDE.md §7)
+- **PR / branch:** PR 7, `test/selenium-e2e` (browser tests for FR4, FR6, FR12; CI from the CI plan)
 - **What was built:** 2 Selenium flows in headless Chrome. Flow 1: student logs in, buys tomorrow's lunch, balance drops by Tk 40. Flow 2: student sends an offline recharge, manager approves, student's balance goes up by Tk 500 and the bell count goes up by 1. A small clock helper `now()` returns the real time, but if `E2E_FIXED_NOW` is set it returns that time, so the 11:00 PM cutoff cannot break the test. CI now starts Docker, migrates, seeds, runs Selenium, then runs `docker compose down -v`.
 - **Main files:** `tests/e2e/helpers.ts`, `tests/e2e/buy-token.test.ts`, `tests/e2e/offline-recharge.test.ts`, `vitest.e2e.config.mts`, `src/lib/services/clock.ts`, `.github/workflows/ci.yml`, `docker-compose.yml`
 - **Pattern (if any):** none
