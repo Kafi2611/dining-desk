@@ -31,7 +31,9 @@ One row each time I get stuck or learn something. Real dates and times.
 
 | Resource | Used for | Rating | Honest comment |
 |---|---|---|---|
-| Docker official docs | | | |
-| YouTube tutorials | | | |
-| Stack Overflow / GitHub issues | | | |
-| Classmate | | | |
+| Docker official docs | Installing Docker on E:, docker-compose.yml, healthcheck, ports | 5/5 | The most reliable source. Error messages pointed straight to the right page. Install options for another drive were hard to find |
+| Prisma docs | Prisma 7 setup, migrations, `prisma generate`, transactions | 4/5 | Very good once I found the right page, but much of the web still shows Prisma 5/6 examples that no longer work |
+| Vitest docs | Mocks (`vi.fn`, `vi.spyOn`), fake time (`vi.setSystemTime`), coverage | 5/5 | Short pages with copy-ready examples. Best resource for TDD in this project |
+| GitHub docs | Pull request reviews, resolving merge conflicts, Actions `env` | 4/5 | Clear steps. The difference between "anyone can review" and "reviewers with write access" was easy to miss |
+| Refactoring.Guru + GoF book (course) | Factory Method, Adapter, Observer roles | 5/5 | The pictures made the Creator / Product and Target / Adapter / Adaptee roles easy to map to my own classes |
+| Classmate (code review) | Review of PR 2 and PR 3 | 4/5 | The PR 3 review found 2 real bugs (missing offline minimum, hard-coded Tk 500) that my tests did not catch |

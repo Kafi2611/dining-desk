@@ -21,12 +21,37 @@ Money is stored in whole poisha (Tk 40 = 4000), never as decimals.
 
 ## Screenshots
 
-> Placeholders. Add the images to `docs/screenshots/` and link them here.
+**Login.** Sign in with roll and password.
 
-- Student dashboard: _add screenshot_
-- Buy token: _add screenshot_
-- Manager panel: _add screenshot_
-- Transaction history: _add screenshot_
+![Login page](docs/screenshots/login.jpg)
+
+**Student wallet.** Balance, recharge and transfer.
+
+![Student wallet](docs/screenshots/student-wallet.jpg)
+
+**Buy token.** Buy a meal token or a guest coupon for tomorrow.
+
+![Buy token page](docs/screenshots/buy-token.jpg)
+
+**Transaction history.** Filter and sort past transactions.
+
+![Transaction history](docs/screenshots/history.jpg)
+
+**Notification bell.** In-app notifications for recharge and transfers.
+
+![Notification bell](docs/screenshots/bell-notification.jpg)
+
+**Manager dashboard.** Meal counts for tomorrow.
+
+![Manager dashboard](docs/screenshots/manager-dashboard.jpg)
+
+**Manager requests.** Approve or reject offline recharges.
+
+![Manager recharge requests](docs/screenshots/manager-requests.jpg)
+
+**Manager settings.** Meal rate, guest rate, cutoff time and guest limit.
+
+![Manager settings](docs/screenshots/manager-settings.jpg)
 
 ## Run the app (Docker)
 
