@@ -24,6 +24,8 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-diningdesk}:${POSTGRES_PASSWORD:-diningdesk}@db:5432/${POSTGRES_DB:-diningdesk}
       AUTH_SECRET: ${AUTH_SECRET:-}
       AUTH_TRUST_HOST: "true"
+      # Empty in normal runs. Only the e2e run (and CI) sets it to a fixed time.
+      E2E_FIXED_NOW: ${E2E_FIXED_NOW:-}
     ports:
       - "3000:3000"
 
