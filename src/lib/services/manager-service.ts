@@ -4,6 +4,7 @@ import type {
   SettingsRecord,
   SettingsUpdate,
 } from "@/lib/repositories/settings-repository";
+import { now } from "@/lib/services/clock";
 import { dhakaTomorrow } from "@/lib/services/dhaka-time";
 import { SettingsError } from "@/lib/services/settings-errors";
 
@@ -25,7 +26,7 @@ export class ManagerService {
 
   // "Both" counts for lunch and for dinner. Guest coupons are counted on their own.
   async tomorrowCounts(): Promise<TomorrowCounts> {
-    const date = dhakaTomorrow(new Date());
+    const date = dhakaTomorrow(now());
     const rows = await this.deps.counts.countByKindAndMealType(date);
     const result: TomorrowCounts = { date, lunch: 0, dinner: 0, guests: 0 };
     for (const row of rows) {
