@@ -33,7 +33,7 @@ export default async function RequestsPage() {
             </tr>
           )}
           {rows.map((r) => (
-            <tr key={r.id} className="border-b" data-testid={`request-${r.id}`}>
+            <tr key={r.id} className="border-b" data-testid={`request-${r.id}`} data-roll={r.roll}>
               <td className="p-2">{r.roll}</td>
               <td className="p-2">{r.name}</td>
               <td className="p-2">{formatTaka(r.amount)}</td>

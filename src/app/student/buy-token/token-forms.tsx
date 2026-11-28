@@ -8,12 +8,16 @@ function Message({ state }: { state: FormState }) {
   if (!state) return null;
   if ("error" in state) {
     return (
-      <p role="alert" className="text-red-600">
+      <p role="alert" data-testid="form-error" className="text-red-600">
         {state.error}
       </p>
     );
   }
-  return <p className="text-green-700">{state.ok}</p>;
+  return (
+    <p data-testid="form-ok" className="text-green-700">
+      {state.ok}
+    </p>
+  );
 }
 
 const input = "rounded border px-2 py-1";
@@ -51,7 +55,7 @@ function MealForm({
         </select>
       </label>
       <Message state={state} />
-      <button type="submit" disabled={pending} className={button}>
+      <button type="submit" data-testid={`${testId}-submit`} disabled={pending} className={button}>
         {submitLabel}
       </button>
     </form>

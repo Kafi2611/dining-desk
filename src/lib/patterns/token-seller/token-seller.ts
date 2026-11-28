@@ -4,6 +4,7 @@ import type { MealToken, TokenInput } from "@/lib/patterns/token-seller/meal-tok
 import type { SettingsRecord, SettingsRepository } from "@/lib/repositories/settings-repository";
 import type { TokenRepository, TokenStore } from "@/lib/repositories/token-repository";
 import type { UserLookup } from "@/lib/repositories/user-repository";
+import { now } from "@/lib/services/clock";
 import { dhakaTomorrow, isAtOrAfterDhakaTime } from "@/lib/services/dhaka-time";
 import { TokenError } from "@/lib/services/token-errors";
 
@@ -33,11 +34,11 @@ export abstract class TokenSeller {
   // The shared steps. Subclasses only choose which product to create.
   async sell(request: TokenInput): Promise<SaleResult> {
     const settings = await this.deps.settings.get();
-    const now = new Date();
-    if (isAtOrAfterDhakaTime(now, settings.cutoffTime)) {
+    const current = now();
+    if (isAtOrAfterDhakaTime(current, settings.cutoffTime)) {
       throw new TokenError("AFTER_CUTOFF", `Tokens are sold only until ${settings.cutoffTime}`);
     }
-    if (request.date !== dhakaTomorrow(now)) {
+    if (request.date !== dhakaTomorrow(current)) {
       throw new TokenError("NOT_TOMORROW", "You can buy a token only for tomorrow");
     }
 

@@ -12,12 +12,16 @@ function Message({ state }: { state: FormState }) {
   if (!state) return null;
   if ("error" in state) {
     return (
-      <p role="alert" className="text-red-600">
+      <p role="alert" data-testid="form-error" className="text-red-600">
         {state.error}
       </p>
     );
   }
-  return <p className="text-green-700">{state.ok}</p>;
+  return (
+    <p data-testid="form-ok" className="text-green-700">
+      {state.ok}
+    </p>
+  );
 }
 
 const input = "rounded border px-2 py-1";
@@ -43,18 +47,18 @@ export function RechargeOnlineForm() {
 export function RechargeOfflineForm() {
   const [state, action, pending] = useActionState(requestOfflineAction, null);
   return (
-    <form action={action} className="flex max-w-xs flex-col gap-3">
+    <form action={action} data-testid="offline-form" className="flex max-w-xs flex-col gap-3">
       <h2 className="text-lg font-semibold">Offline recharge request</h2>
       <label className="flex flex-col gap-1">
         Amount (Tk)
-        <input name="amount" inputMode="decimal" className={input} />
+        <input name="amount" data-testid="offline-amount" inputMode="decimal" className={input} />
       </label>
       <label className="flex flex-col gap-1">
         Payment slip / reference
-        <input name="reference" className={input} />
+        <input name="reference" data-testid="offline-reference" className={input} />
       </label>
       <Message state={state} />
-      <button type="submit" disabled={pending} className={button}>
+      <button type="submit" data-testid="offline-submit" disabled={pending} className={button}>
         Send request
       </button>
     </form>

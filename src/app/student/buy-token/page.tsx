@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireRolePage } from "@/lib/auth-guard";
 import { settings, walletRepository } from "@/lib/container";
 import { formatTaka } from "@/lib/money";
+import { now } from "@/lib/services/clock";
 import { dhakaTomorrow } from "@/lib/services/dhaka-time";
 import { BuyGuestCouponForm, BuyTokenForm } from "@/app/student/buy-token/token-forms";
 
@@ -9,7 +10,7 @@ export default async function BuyTokenPage() {
   const user = await requireRolePage("STUDENT");
   const wallet = await walletRepository.getWalletByUserId(Number(user.id));
   const rates = await settings.get();
-  const date = dhakaTomorrow(new Date());
+  const date = dhakaTomorrow(now());
 
   return (
     <div className="flex flex-col gap-6">

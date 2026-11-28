@@ -64,3 +64,12 @@ One section per PR. Fill in after each PR is done.
 - **Pattern (if any):** none (Observer is reused through `WalletService`)
 - **Tests:** `tests/unit/manager-count.test.ts` (sums Lunch / Dinner / Both / guests, zeros, Dhaka "tomorrow" at 00:30 Dhaka) and `tests/unit/manager-settings.test.ts` (rates above 0, cutoff HH:MM, guest limit at least 1; nothing saved when invalid). Mocks: `vi.fn()` repositories, `vi.setSystemTime`. Each rule has a `test:` commit before its `feat:` commit.
 - **What to say in the viva:** `ManagerService` gets its repositories through the constructor, so tests use mocks. The settings rules are checked in the service before saving, so a bad value never reaches the database. The server actions only check the MANAGER role, parse the form with Zod and call the service. Approve / reject reuse the wallet service, so the money change and the notification are not written twice.
+
+## PR 7: test/selenium-e2e
+
+- **PR / branch:** PR 7, `test/selenium-e2e` (browser tests for FR4, FR6, FR12; CI from CLAUDE.md §7)
+- **What was built:** 2 Selenium flows in headless Chrome. Flow 1: student logs in, buys tomorrow's lunch, balance drops by Tk 40. Flow 2: student sends an offline recharge, manager approves, student's balance goes up by Tk 500 and the bell count goes up by 1. A small clock helper `now()` returns the real time, but if `E2E_FIXED_NOW` is set it returns that time, so the 11:00 PM cutoff cannot break the test. CI now starts Docker, migrates, seeds, runs Selenium, then runs `docker compose down -v`.
+- **Main files:** `tests/e2e/helpers.ts`, `tests/e2e/buy-token.test.ts`, `tests/e2e/offline-recharge.test.ts`, `vitest.e2e.config.mts`, `src/lib/services/clock.ts`, `.github/workflows/ci.yml`, `docker-compose.yml`
+- **Pattern (if any):** none
+- **Tests:** `tests/unit/clock.test.ts` (real time, fixed time, bad value falls back). The `test:` commit comes before the `feat:` commit. The 2 Selenium flows use `data-testid` selectors only. Run them with `npm run test:e2e` while `docker compose up -d` is running.
+- **What to say in the viva:** The clock helper is the only place that reads the time, and the fixed value is set only in the e2e run and in CI, never in normal runs. Selenium tests the real app in the real Docker container with a real database. Each test first resets its own demo student, so it can run again and again. In CI the `AUTH_SECRET` is a random value made on the runner, so no secret is committed.
