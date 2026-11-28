@@ -11,7 +11,7 @@ export function DecisionButtons({ requestId }: { requestId: number }) {
     <div className="flex items-center gap-2">
       <form action={approve}>
         <input type="hidden" name="requestId" value={requestId} />
-        <button type="submit" disabled={approving || rejecting} className="rounded bg-black px-3 py-1 text-white disabled:opacity-50">
+        <button type="submit" data-testid={`approve-${requestId}`} disabled={approving || rejecting} className="rounded bg-black px-3 py-1 text-white disabled:opacity-50">
           Approve
         </button>
       </form>
