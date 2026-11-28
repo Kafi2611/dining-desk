@@ -38,15 +38,6 @@ One section per PR. Fill in after each PR is done.
 - **Tests:** `bkash-adapter`, `offline-gateway`, `event-bus`, `in-app-notifier`, `sms-notifier`, `dhaka-time`, `wallet-recharge`, `wallet-offline`, `wallet-decision`, `wallet-transfer` in `tests/unit/`. 44 tests pass in total. Mocks: repository, gateway, hasher, event bus (`vi.fn()`), clock (`vi.setSystemTime`). Each rule has a `test:` commit before its `feat:` commit.
 - **What to say in the viva:** `WalletService` only knows `PaymentGateway`, never bKash, so a new payment method is one new adapter class. Services only publish events, so a new channel is one new listener. A transfer runs in one `prisma.$transaction`; the test shows the debit is undone if the credit fails. The debit uses `balance >= amount` in the database, so the balance cannot go below 0.
 
-## PR 5: feature/transaction-history
-
-- **PR / branch:** PR 5, `feature/transaction-history` (FR9)
-- **What was built:** `HistoryService.list` filters wallet transactions by type, status and date range (Asia/Dhaka days). A wrong range (from after to) is refused. Newest first. Student page `/student/history` with 3 filters (type, status, from/to date). Schema: an index on `Transaction(walletId, createdAt)` and a `HistorySort` enum added at the END of `schema.prisma`.
-- **Main files:** `src/lib/services/history-service.ts`, `src/lib/repositories/history-repository.ts`, `src/lib/repositories/prisma-history-repository.ts`, `src/lib/validators/history.ts`, `src/app/student/history/page.tsx`
-- **Pattern (if any):** none
-- **Tests:** `tests/unit/history-filter.test.ts` (type, status, Dhaka date range, only from / only to, wrong range, newest first). The `test:` commits come before the `feat:` commits.
-- **What to say in the viva:** The service turns the dates into Dhaka day boundaries and passes a query to the repository, so tests use a mock. The page only reads the filters, validates them with Zod and calls the service. The schema change at the end of the file is the one that conflicts with PR 4.
-
 ## PR 4: feature/meal-tokens
 
 - **PR / branch:** PR 4, `feature/meal-tokens` (FR6, FR7, FR8)
@@ -55,6 +46,15 @@ One section per PR. Fill in after each PR is done.
 - **Pattern (if any):** Factory Method. Creator = `TokenSeller` (shared `sell()`, hook `checkExtraRules()`, abstract `createToken()`). ConcreteCreators = `RegularTokenSeller`, `GuestCouponSeller`. Product = `MealToken`. ConcreteProducts = `RegularToken`, `GuestCoupon`.
 - **Tests:** `meal-token`, `token-seller`, `token-cutoff`, `token-date`, `token-balance`, `token-duplicate`, `guest-coupon-limit`, `token-service` in `tests/unit/`. Clock: `vi.setSystemTime` at 22:59 and 23:00 Dhaka. Mocks: repository, settings, event bus (`vi.fn()`). Each rule has a `test:` commit before its `feat:` commit.
 - **What to say in the viva:** A new token type is 1 new seller + 1 new product class, no edits to old code (a test proves it). I rejected a `switch(type)` factory because every new type would edit the switch. `GuestCouponSeller` overrides only the hook for the hall limit. The debit and the saved token are in one transaction, so a failure undoes both.
+
+## PR 5: feature/transaction-history
+
+- **PR / branch:** PR 5, `feature/transaction-history` (FR9)
+- **What was built:** `HistoryService.list` filters wallet transactions by type, status and date range (Asia/Dhaka days). A wrong range (from after to) is refused. Newest first. Student page `/student/history` with 3 filters (type, status, from/to date). Schema: an index on `Transaction(walletId, createdAt)` and a `HistorySort` enum added at the END of `schema.prisma`.
+- **Main files:** `src/lib/services/history-service.ts`, `src/lib/repositories/history-repository.ts`, `src/lib/repositories/prisma-history-repository.ts`, `src/lib/validators/history.ts`, `src/app/student/history/page.tsx`
+- **Pattern (if any):** none
+- **Tests:** `tests/unit/history-filter.test.ts` (type, status, Dhaka date range, only from / only to, wrong range, newest first). The `test:` commits come before the `feat:` commits.
+- **What to say in the viva:** The service turns the dates into Dhaka day boundaries and passes a query to the repository, so tests use a mock. The page only reads the filters, validates them with Zod and calls the service. The schema change at the end of the file is the one that conflicts with PR 4. See `docs/merge-conflict.md`.
 
 ## PR 6: feature/manager-panel
 
@@ -67,9 +67,18 @@ One section per PR. Fill in after each PR is done.
 
 ## PR 7: test/selenium-e2e
 
-- **PR / branch:** PR 7, `test/selenium-e2e` (browser tests for FR4, FR6, FR12; CI from CLAUDE.md §7)
+- **PR / branch:** PR 7, `test/selenium-e2e` (browser tests for FR4, FR6, FR12; CI from the CI plan)
 - **What was built:** 2 Selenium flows in headless Chrome. Flow 1: student logs in, buys tomorrow's lunch, balance drops by Tk 40. Flow 2: student sends an offline recharge, manager approves, student's balance goes up by Tk 500 and the bell count goes up by 1. A small clock helper `now()` returns the real time, but if `E2E_FIXED_NOW` is set it returns that time, so the 11:00 PM cutoff cannot break the test. CI now starts Docker, migrates, seeds, runs Selenium, then runs `docker compose down -v`.
 - **Main files:** `tests/e2e/helpers.ts`, `tests/e2e/buy-token.test.ts`, `tests/e2e/offline-recharge.test.ts`, `vitest.e2e.config.mts`, `src/lib/services/clock.ts`, `.github/workflows/ci.yml`, `docker-compose.yml`
 - **Pattern (if any):** none
 - **Tests:** `tests/unit/clock.test.ts` (real time, fixed time, bad value falls back). The `test:` commit comes before the `feat:` commit. The 2 Selenium flows use `data-testid` selectors only. Run them with `npm run test:e2e` while `docker compose up -d` is running.
 - **What to say in the viva:** The clock helper is the only place that reads the time, and the fixed value is set only in the e2e run and in CI, never in normal runs. Selenium tests the real app in the real Docker container with a real database. Each test first resets its own demo student, so it can run again and again. In CI the `AUTH_SECRET` is a random value made on the runner, so no secret is committed.
+
+## PR 8: docs/readme
+
+- **PR / branch:** PR 8, `docs/readme` (README, coverage, final docs)
+- **What was built:** The README: what DiningDesk is, features, screenshot placeholders, how to run with Docker, demo logins, how to run unit tests, coverage and Selenium, the 3 patterns table, the diagram link, a Docker section and the project structure. The coverage summary is pasted into it. The learning log is filled in. The module notes are in order, PR 1 to PR 8.
+- **Main files:** `README.md`, `docs/learning-log.md`, `docs/module-notes.md`
+- **Pattern (if any):** none
+- **Tests:** no new code. `npm run test:coverage` ran: 25 files, 118 tests passing, 95.72% statements, 91.37% branches, 95.45% functions, 98.64% lines.
+- **What to say in the viva:** Anyone can start the app with `docker compose up --build`, then migrate and seed. The README lists the demo logins (demo only). The coverage covers only the services and the patterns, where the business rules live. I checked the class names in the draw.io file against the code and listed the small differences.
