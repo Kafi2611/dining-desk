@@ -11,8 +11,6 @@ jobs:
     env:
       # Test values only. The database lives and dies inside this CI run.
       DATABASE_URL: postgresql://diningdesk:diningdesk@localhost:5432/diningdesk
-      # The server clock is fixed for the browser tests (no 11:00 PM cutoff problem).
-      E2E_FIXED_NOW: "2026-11-28T12:00:00+06:00"
     steps:
       - uses: actions/checkout@v4
 
@@ -34,6 +32,9 @@ jobs:
         run: echo "AUTH_SECRET=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
 
       - name: Start the app and the database
+        env:
+          # Only the app container gets a fixed clock (no 11:00 PM cutoff problem). Unit tests never see it.
+          E2E_FIXED_NOW: "2026-11-28T12:00:00+06:00"
         run: docker compose up -d --build
 
       - name: Migrate and seed
